@@ -1,6 +1,6 @@
-# Bienvenido a la Wiki del Proyecto
+# Bienvenido a la Wiki del Proyecto Farmastock
 
-Esta es la página principal.
+
 
 ## Índice de páginas
 - [Introducción](Introduccion)
