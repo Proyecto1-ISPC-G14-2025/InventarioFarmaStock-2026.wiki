@@ -6,7 +6,7 @@
 |---------------|----------------|
 | [Team](./01-Team)        | Integrantes |
 | [Requerimientos](./02-Requerimientos) |Requerimientos Funcionales y No Funcionales|
-| [Ceremonias](./03-Ceremonias) | Registro de Ceremonias Sprint 0,1,2 y 3|
+| [Ceremonias](./03-Ceremonias) | Registro de Ceremonias por Sprint |
 | [Documento](./4-Documento) |Documento |
 | [Diagramas](./05-Diagramas) | Diagramas Varios|
 | [Historias de usuarios](./06-US) | Historias de Usuarios|
