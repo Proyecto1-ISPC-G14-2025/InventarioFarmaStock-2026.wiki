@@ -8,5 +8,3 @@
 <br/>
 *  Jorgelina Leonora Sapp Usuario Github: jorgelinasapp - Desarrollador
 <br/>
-* Octavio Arnaudo - Usuario Github: OctavioArnaudo - Desarrollador
-<br/>
