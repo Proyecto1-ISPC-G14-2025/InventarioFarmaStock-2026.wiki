@@ -4,7 +4,7 @@
 
 | 🧩 Sección     | 📘 Descripción |
 |---------------|----------------|
-| [Team](./01-Team)        | Descripción del grupo, repositorios, mail actualizados |
+| [Team](./01-Team)        | Integrantes |
 | [Requerimientos](./02-Requerimientos) |Requerimientos Funcionales y No Funcionales|
 | [Ceremonias](./03-Ceremonias) | Registro de Ceremonias Sprint 0,1,2 y 3|
 | [Documento](./4-Documento) |Documento |
