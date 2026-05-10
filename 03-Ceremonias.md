@@ -5,21 +5,21 @@
 
 **Sprint 1:** 07/05/2026 - 11/05/2026 (7 días)  
 **Capacidad equipo:** 40 horas | **Velocity lograda:** 13/16 puntos (81%)  
-**Sprint Goal:** "Implementar navegación SPA completa (Angular) y formulario reactivo de productos conectado a API Django"  
+**Sprint Goal:** "Implementar navegación SPA completa (Angular) y CRUD conectado a API Django"  
 **Repositorio:** [InventarioFarmaStock-2026](https://github.com/Proyecto1-ISPC-G14-2025/InventarioFarmaStock-2026)
 
 ---
 
 ## 📋 **1. SPRINT PLANNING** 
-**Fecha:** 04/05/2026 | **Duración:** 60 min | **Herramienta:** Mural + GitHub Projects
+**Fecha:** 07/05/2026 | **Duración:** 60 min | **Herramienta:** GitHub Projects
 
 ### **Participantes**
 | Rol | Nombre | Responsabilidades |
 |-----|--------|-------------------|
 | Product Owner | Nicolas Calmucci | Priorización backlog |
 | Scrum Master | Nicolas Calmucci | Facilitación reunión |
-| Frontend | Nicolas Calmucci | Angular + Bootstrap |
-| Backend | Nicolas Calmucci | Django + MySQL |
+| Frontend | Nicolas Calmucci - Cesar Ramiro Ruggieri - Kevin Agustin Astrada - Jorgelina Leonora Sap|Angular + Bootstrap |
+| Backend | Nicolas Calmucci  Nicolas Calmucci - Cesar Ramiro Ruggieri - Kevin Agustin Astrada - Jorgelina Leonora Sapp| Django + MySQL |
 
 ### **Sprint Goal definido**
 
@@ -33,34 +33,12 @@
 | US-03 | Formulario reactivo productos | **Must** | 8 | Fullstack |
 | **Total** | | | **16 pts** | |
 
-### **Sprint Backlog inicial (tareas desglosadas)**
 
-US-01: Navegación SPA [5pts]
-├── 1.1 AppRoutingModule + 3 rutas principales [2pts]
-├── 1.2 HomeComponent + template Bootstrap [1pt]
-├── 1.3 DashboardComponent base [1pt]
-└── 1.4 NavbarComponent reutilizable [1pt]
-
-US-02: Dashboard con accesos [3pts]
-├── 2.1 InventarioComponent + ruta /dashboard/inventario [1pt]
-├── 2.2 MovimientosComponent + ruta [1pt]
-└── 2.3 Cards navegables en Dashboard [1pt]
-
-US-03: Formulario productos [8pts]
-├── 3.1 Backend: Producto model + API DRF [2pts]
-├── 3.2 ProductoService Angular (POST) [2pts]
-├── 3.3 Formulario reactivo + validaciones [3pts]
-└── 3.4 Mensajes éxito/error UI [1pt]
-
-
-**Decisión:** Capacidad OK (16/40 horas disponibles)
-
----
 
 ## 📅 **2. DAILY SCRUMS** 
-**(08/05 - 12/05 | 09:00 | 15 min diarios)**
+**(08/05 - 11/05 | 09:00 | 15 min diarios)**
 
-### **Formato Daily (GitHub Projects)**
+### **Formato Daily**
 
 ¿Qué hice AYER? → Mover tarjetas DONE
 
@@ -68,12 +46,10 @@ US-03: Formulario productos [8pts]
 
 ¿Impedimentos? → Parking Lot
 
-
-
 ### **Daily #1 (08/05)**
 | Miembro | Ayer | Hoy | Impedimentos |
 |---------|------|-----|-------------|
-| Nicolas | - | 1.1 AppRoutingModule | Ninguno |
+| Frontend | - | 1.1 AppRoutingModule | Ninguno |
 | Frontend | - | 1.2 HomeComponent | Angular CLI |
 | Backend | Django init | 3.1 Producto model | CORS pendiente |
 
@@ -96,7 +72,7 @@ US-03: Formulario productos [8pts]
 ---
 
 ## 🎬 **3. SPRINT REVIEW** 
-**Fecha:** 13/05/2026 | **Hora:** 16:00 | **Duración:** 45 min
+**Fecha:** 11/05/2026 | **Hora:** 16:00 | **Duración:** 45 min
 
 ### **✅ Incremento entregado (Definition of Done)**
 
