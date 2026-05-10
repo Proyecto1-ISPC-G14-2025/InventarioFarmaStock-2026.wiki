@@ -79,7 +79,7 @@
 | Historia | Estado | Evidencia |
 |----------|--------|-----------|
 | **US-01** | ✅ **DONE** | `/home` → `/dashboard` → `/quienes-somos` sin recarga |
-| **US-03** | ✅ **DONE** | Formulario → POST /api/productos/ → "Producto creado" |
+| **US-03** | ✅ **DONE** | Formulario Reactivo → Login y Contacto |
 | **US-02** | 🟡 **80%** | Dashboard con 2/3 cards navegables |
 
 ### **Demo realizado**
@@ -87,15 +87,14 @@
 
 ✅ Navbar: HOME | DASHBOARD | QUIÉNES SOMOS
 
-✅ Formulario: [Nombre][Código][Precio] → Submit → "¡Éxito!"
+✅ Formulario: [Nombre][telefono][Mensaje] → Submit → "¡Éxito!" //  Formulario: [email][clave] → Submit → "¡Éxito!"
 
 ✅ API Django: Status 201 Created
 
-🟡 Dashboard: 2 cards OK, 1 pendiente
 ---
 
 ## 🔄 **4. SPRINT RETROSPECTIVA** 
-**Fecha:** 13/05/2026 | **Hora:** 17:00 | **Duración:** 45 min | **Formato:** Barco
+**Fecha:** 11/05/2026 | **Hora:** 17:00 | **Duración:** 45 min | **Formato:** Barco
 
 ### **⚓️ ANCLA - ¿Qué fue genial?** 🟢
 
