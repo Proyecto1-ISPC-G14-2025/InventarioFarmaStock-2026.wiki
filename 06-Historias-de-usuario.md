@@ -95,7 +95,7 @@
 
 ## 5. Historia de Usuario – RNF‑2: Rendimiento, UI/UX y formulario con buenas prácticas
 
-**Como:**Usuario final  
+**Como:** Usuario final  
 **Quiero:** que la aplicación responda rápido y se vea limpia y coherente  
 **Para que:** la experiencia de usuario sea fluida y profesional, y el código siga buenas prácticas.
 
