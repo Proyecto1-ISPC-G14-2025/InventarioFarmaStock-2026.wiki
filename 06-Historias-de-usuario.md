@@ -1,6 +1,6 @@
 ## 1. Historia de Usuario – RF‑1: Navegación SPA y vistas principales
 
-**Como:** un Usuario final  
+**Como:**  Usuario final  
 **Quiero:** navegar por la SPA usando un sistema de ruteo centralizado  
 **Para que:** pueda acceder a HOME, Dashboard y “Quiénes Somos” sin recargar la página.
 
@@ -24,7 +24,7 @@
 
 ## 2. Historia de Usuario – RF‑2: Acceso a historias de usuario desde el Dashboard
 
-**Como:** un Usuario autenticado  
+**Como:** Usuario autenticado  
 **Quiero:** acceder a al menos dos historias de usuario desde el Dashboard  
 **Para que:** pueda interactuar con las funciones clave del sistema (inventario, movimientos, etc.).
 
@@ -46,7 +46,7 @@
 
 ## 3. Historia de Usuario – RF‑3: Registro de producto desde formulario reactivo
 
-**Como:** un Encargado de Inventario  
+**Como:** Administrador
 **Quiero:** registrar un nuevo producto usando un formulario reactivo en Angular  
 **Para que:** el sistema persista el producto en la base de datos vía API REST.
 
@@ -71,7 +71,7 @@
 
 ## 4. Historia de Usuario – RNF‑1: Arquitectura modular y componentes reutilizables
 
-**Como:** un Desarrollador Frontend  
+**Como:**  Desarrollador Frontend  
 **Quiero:** estructurar el proyecto Angular con carpetas y componentes modulares  
 **Para que:** el código sea escalable, mantenible y reutilizable en futuras épocas del proyecto.
 
@@ -95,7 +95,7 @@
 
 ## 5. Historia de Usuario – RNF‑2: Rendimiento, UI/UX y formulario con buenas prácticas
 
-**Como:** un Usuario final  
+**Como:**Usuario final  
 **Quiero:** que la aplicación responda rápido y se vea limpia y coherente  
 **Para que:** la experiencia de usuario sea fluida y profesional, y el código siga buenas prácticas.
 
