@@ -1,182 +1,117 @@
+## 1. Historia de Usuario – RF‑1: Navegación SPA y vistas principales
 
-Este documento describe las **Historias de Usuario refinadas** correspondientes a los requisitos funcionales (RF‑1 a RF‑5) del sistema, junto con su desglose en **issues de GitHub** pensados para un tablero Kanban. 
+**Como:** un Usuario final  
+**Quiero:** navegar por la SPA usando un sistema de ruteo centralizado  
+**Para que:** pueda acceder a HOME, Dashboard y “Quiénes Somos” sin recargar la página.
 
-El stack tecnológico es:
+### Criterios de aceptación
 
-- **Frontend:** Angular + Bootstrap  
-- **Backend:** Django REST Framework (API REST)  
-- **Base de datos:** MySQL  
+- Existe un `AppRoutingModule` en Angular con rutas definidas: `/home`, `/dashboard`, `/quienes-somos`.  
+- La página se carga como SPA; al cambiar de ruta no recarga el navegador.  
+- Desde la barra de navegación se puede acceder a HOME, Dashboard y Quiénes Somos.  
+- Cada ruta renderiza su componente (`HomeComponent`, `DashboardComponent`, `QuienesSomosComponent`).
 
----
+### Tareas para el tablero Kanban 
 
-## 1. RF‑1 – Registrar productos en stock
-
-**Rol:** Encargado de Inventario  
-**Historia de Usuario:**  
-Como encargado de inventario, quiero registrar un nuevo producto (nombre, código de barras, categoría, laboratorio, precio, stock inicial, fecha de vencimiento) para que el inventario refleje todos los medicamentos/insumos disponibles en la farmacia.
-
-**Criterios de aceptación (Kanban):**  
-- El usuario puede registrar un producto completo (todos los campos) mediante formulario en el frontend.  
-- El sistema valida que el código de barras sea único y que los campos obligatorios no estén vacíos.  
-- El producto se guarda correctamente y aparece en la lista de inventario ordenada por nombre y categoría.  
-- El tiempo de respuesta para la creación y la carga del listado no supera 2 segundos (RNF‑1).
-
-### Issue GitHub asociado: RF‑1 – Registrar productos en stock (CRUD Producto)
-
-```markdown
-**Título:** RF‑1 – Registrar productos en stock (nombre, código de barras, categoría, laboratorio, precio, stock inicial, fecha de vencimiento)
-
-**Descripción:**  
-Implementar el CRUD completo de productos en el sistema `InventarioFarmaStock‑2026` usando:
-- Backend: Django + DRF (API REST)
-- Frontend: Angular + Bootstrap
-- Base de datos: MySQL
-
-El usuario debe poder registrar nuevos productos, editarlos y verlos listados en una tabla con filtros básicos.
-
-**Subtareas (checkout list):**
-
-- [] DB / Django: Crear modelo `Producto` con campos: nombre, codigo_barras (unique), categoria, laboratorio, precio_compra, precio_venta, stock_actual, fecha_vencimiento.
-- [] DB / Django: Configurar índices en `nombre` y `categoria`, y agregar validaciones inherentes al modelo.
-- [] API / DRF: Crear `ProductoSerializer` con todos los campos y validación de campos obligatorios.
-- [] API / DRF: Implementar `ProductoViewSet` con `list` y `create` y exponer endpoints: `GET /api/productos/` y `POST /api/productos/`.
-- [] API / DRF: Asegurar que el código de barras sea único y que los error `400` contengan mensajes claros.
-- [] Frontend / Angular: Crear módulo `InventarioModule` y componente `ProductosListComponent` que consume `GET /api/productos/`.
-- [] Frontend / Angular: Crear componente `ProductoFormComponent` con formulario Bootstrap para crear/actualizar producto.
-- [] Frontend / Angular: Mostrar mensajes de error en el frontend si el backend devuelve validation errors (código duplicado, campos vacíos, etc.).
-- [] Pruebas: Verificar que el tiempo de respuesta en la creación y listado de productos no supere 2 segundos (RNF‑1).
-```
+- [] Crear módulo `AppRoutingModule` y configurar rutas: `/home`, `/dashboard`, `/quienes-somos`.  
+- [] Crear componente `HomeComponent` con contenido orientado a la presentación del sistema.  
+- [] Crear componente `DashboardComponent` con estructura básica de contenedor y espacios para futuras historias.  
+- [] Crear componente `QuienesSomosComponent` con información de identidad, misión y propósito del proyecto.  
+- [] Implementar `app-barra-navegacion` (Navbar) con enlaces a las tres rutas.  
+- [] Verificar que el comportamiento sea SPA (no hay recarga de página al cambiar de vista).
 
 ---
 
-## 2. RF‑2 – Gestionar entradas y salidas de stock
+## 2. Historia de Usuario – RF‑2: Acceso a historias de usuario desde el Dashboard
 
-**Rol:** Encargado de Inventario  
-**Historia de Usuario:**  
-Como encargado de inventario, quiero registrar entradas y salidas de stock y ver el historial de movimientos para que quede trazabilidad completa de quién y cuándo modificó el inventario.
+**Como:** un Usuario autenticado  
+**Quiero:** acceder a al menos dos historias de usuario desde el Dashboard  
+**Para que:** pueda interactuar con las funciones clave del sistema (inventario, movimientos, etc.).
 
-**Criterios de aceptación (Kanban):**  
-- El usuario puede registrar una entrada (compra/devolución) y una salida (venta/baja) con fecha, cantidad y motivo.  
-- Cada movimiento incrementa o decrementa el stock del producto y se guarda en un historial asociado al producto.  
-- El historial muestra fecha, tipo de movimiento, cantidad, usuario responsable y motivo.  
-- El tiempo de respuesta para registrar un movimiento y cargar el historial no supera 2 segundos (RNF‑1).
+### Criterios de aceptación
 
-### Issue GitHub asociado: RF‑2 – Gestionar entradas y salidas de stock
+- El Dashboard muestra al menos dos secciones/links a historias de usuario (ej. “Gestión de inventario” y “Movimientos de stock”).  
+- Al hacer clic en una de esas secciones, se navega a la vista de esa historia (por ejemplo, `InventarioComponent` y `MovimientosComponent`).  
+- Las vistas de las historias de usuario se muestran correctamente y están conectadas al router.  
 
-```markdown
-**Título:** RF‑2 – Gestionar entradas y salidas de stock, actualizando historial de movimientos
+### Tareas para el tablero Kanban 
 
-**Descripción:**  
-Permitir registrar movimientos de stock (entradas y salidas) y mantener un historial por producto. El sistema debe reflejar el stock actualizado y mostrar el historial de movimientos en el frontend.
-
-**Subtareas (checkout list):**
-
-- [] DB / Django: Crear modelo `MovimientoStock` con campos: producto (FK), tipo (choices: entrada/salida), cantidad, fecha, motivo, usuario (FK a User).
-- [] DB / Django: Hacer `migrate` y ajustar índices en `producto` y `fecha`.
-- [] API / DRF: Crear `MovimientoStockSerializer` con validación para no permitir salidas cuando el stock actual sea insuficiente.
-- [] API / DRF: Implementar vista `POST /api/movimientos/` que actualice `stock_actual` del producto asociado.
-- [] API / DRF: Implementar `GET /api/movimientos/?producto_id=...` para listar movimientos de un producto.
-- [] Frontend / Angular: Crear componente `MovimientoFormComponent` con formulario para registrar entrada/salida (tipo, cantidad, motivo, producto).
-- [] Frontend / Angular: Crear componente `HistorialMovimientosComponent` que muestre tabla Bootstrap de movimientos por producto.
-- [] Frontend / Angular: Validar en el frontend que no se envíe una salida si el stock mostrado es menor a la cantidad ingresada.
-- [] Pruebas: Verificar que el tiempo de respuesta de la creación de movimientos y la carga de historial no supere 2 segundos (RNF‑1).
-```
+- [] Definir mínimamente 2 historias de usuario a implementar en frontend (ej. alta de productos, consulta de inventario).  
+- [] Crear vista `InventarioComponent` y enlazarla con ruta `/dashboard/inventario`.  
+- [] Crear vista `MovimientosComponent` y enlazarla con ruta `/dashboard/movimientos`.  
+- [] Agregar dos cards o botones en `DashboardComponent` que redirijan a `/dashboard/inventario` y `/dashboard/movimientos`.  
+- [] Verificar que el usuario pueda navegar entre Dashboard e historias sin recargar la página.  
 
 ---
 
-## 3. RF‑3 – Consultar y filtrar inventario
+## 3. Historia de Usuario – RF‑3: Registro de producto desde formulario reactivo
 
-**Rol:** Farmacéutico o Encargado de Inventario  
-**Historia de Usuario:**  
-Como farmacéutico, quiero consultar y filtrar el inventario por nombre, código, categoría o lote para poder localizar rápidamente un producto sin recorrer toda la lista.
+**Como:** un Encargado de Inventario  
+**Quiero:** registrar un nuevo producto usando un formulario reactivo en Angular  
+**Para que:** el sistema persista el producto en la base de datos vía API REST.
 
-**Criterios de aceptación (Kanban):**  
-- El usuario puede filtrar por nombre, código de barras, categoría y (si aplica) lote.  
-- La búsqueda y los filtros son dinámicos y se aplican sin recargar la página.  
-- Si no hay coincidencias, el sistema muestra un mensaje amigable indicando que no se encontraron productos.  
-- El tiempo de respuesta de la búsqueda o filtro no supera 2 segundos (RNF‑1).
+### Criterios de aceptación
 
-### Issue GitHub asociado: RF‑3 – Consultar y filtrar inventario
+- Existe un `FormularioProductoComponent` con un formulario reactivo controlado por `FormGroup` y `FormBuilder`.  
+- El formulario incluye campos mínimos: nombre, código de barras, categoría, precio, stock inicial.  
+- Se aplican validaciones: requeridos, longitud mínima/máxima, y formato de código de barras si corresponde.  
+- Al enviar el formulario, la aplicación llama al endpoint `POST /api/productos/` (Django DRF).  
+- Según la respuesta (201 OK, 400 Validation Error), se muestra un mensaje claro en la UI.  
 
-```markdown
-**Título:** RF‑3 – Consultar y filtrar inventario por nombre, código, categoría o lote
+### Tareas para el tablero Kanban
 
-**Descripción:**  
-Implementar búsqueda y filtros en el listado de productos (nombre, código de barras, categoría, lote) usando API REST y tabla Angular con Bootstrap. El tiempo de respuesta debe ser rápido (≤ 2 s).
-
-**Subtareas (checkout list):**
-
-- [] DB / Django: Asegurar que `Producto` tenga índices en `nombre`, `codigo_barras`, `categoria` y (si aplica) `lote`.
-- [] API / DRF: Implementar `GET /api/productos/?search=...&categoria=...&lote=...` usando `django_filters` o `Q objects`.
-- [] API / DRF: Agregar paginación y ordenamiento por nombre y categoría.
-- [] Frontend / Angular: En `ProductosListComponent`, agregar input de búsqueda (form‑control Bootstrap) que llame `GET /api/productos/?search=...` al escribir (sin recargar).
-- [] Frontend / Angular: Agregar dropdown para filtrar por categoría y, si se usa, otro por lote.
-- [] Frontend / Angular: Mostrar mensaje “No se encontraron productos” si la API devuelve lista vacía.
-- [] Pruebas: Verificar que filtros y búsqueda no superen 2 segundos incluso con inventario grande (RNF‑1).
-```
+- [] Crear `ProductoService` en Angular para consumo de la API (`POST /api/productos/`).  
+- [] Crear `FormularioProductoComponent` con `FormGroup` y `FormBuilder`.  
+- [] Definir controles en el formulario: `nombre`, `codigo_barras`, `categoria`, `precio_compra`, `stock_actual`.  
+- [] Aplicar validaciones: `required`, `minLength`, `maxLength` y `pattern` según el caso.  
+- [] Vincular el botón de envío al método que hace `POST` al backend.  
+- [] Mostrar mensaje de éxito o error según el código de estado (201, 400).  
 
 ---
 
-## 4. RF‑4 – Alertas de stock bajo
+## 4. Historia de Usuario – RNF‑1: Arquitectura modular y componentes reutilizables
 
-**Rol:** Administrador o Encargado de Inventario  
-**Historia de Usuario:**  
-Como administrador, quiero recibir alertas cuando el stock de un producto cae por debajo del mínimo definido para poder planificar compras y evitar faltantes de productos críticos.
+**Como:** un Desarrollador Frontend  
+**Quiero:** estructurar el proyecto Angular con carpetas y componentes modulares  
+**Para que:** el código sea escalable, mantenible y reutilizable en futuras épocas del proyecto.
 
-**Criterios de aceptación (Kanban):**  
-- El sistema permite definir un `stock_minimo` por producto en la configuración.  
-- Cuando un movimiento de salida deja el stock por debajo del mínimo, el producto se marca como “stock bajo”.  
-- El usuario puede ver una lista o filtro de productos con stock bajo.  
-- Las alertas se actualizan en tiempo real tras cada movimiento de salida (RF‑2).
+### Criterios de aceptación
 
-### Issue GitHub asociado: RF‑4 – Generar alertas de stock bajo
+- Existe una estructura de carpetas clara: `app/`, `app/shared/`, `app/components/`, `app/features/`, `app/services/`.  
+- Hay componentes reutilizables en `shared/` (navbar, formularios base, modales, etc.).  
+- Cada feature (ej. inventario, movimientos) tiene su propio módulo dentro de `app/features/`.  
+- Los servicios de API se encuentran en `app/services/` y se inyectan en los componentes adecuadamente.  
 
-```markdown
-**Título:** RF‑4 – Generar alertas de stock bajo cuando un producto cae por debajo del mínimo definido
+### Tareas para el tablero Kanban 
 
-**Descripción:**  
-Marcar productos como “stock bajo” cuando el stock actual es menor al `stock_minimo` definido, y mostrar esa alerta en el listado de inventario.
-
-**Subtareas (checkout list):**
-
-- [] DB / Django: Agregar campo `stock_minimo` al modelo `Producto`.
-- [] DB / Django: (Opcional) Agregar campo calculado o método `es_stock_bajo()` para facilitar consultas.
-- [] API / DRF: Agregar lógica al `ProductoSerializer` para incluir `stock_bajo: true/false` según el cálculo.
-- [] API / DRF: Implementar `GET /api/productos/?stock_bajo=true` para listar solo productos con stock bajo.
-- [] Frontend / Angular: En la tabla de productos, agregar columna o badge Bootstrap que muestre “Stock bajo” si el flag es `true`.
-- [] Frontend / Angular: Agregar botón/filtro “Mostrar solo stock bajo” que usa el endpoint `?stock_bajo=true`.
-- [] Pruebas: Verificar que tras una salida que deja el stock por debajo del mínimo, el producto se marca correctamente como stock bajo.
-```
+- [] Definir estructura de carpetas: `app/components/`, `app/shared/`, `app/features/`, `app/services/`.  
+- [] Crear `shared/` con al menos dos componentes reutilizables: `NavbarComponent` y `FormularioBaseComponent` (opcional).  
+- [] Crear `features/inventario/` con su módulo y componentes (`InventarioListComponent`, `FormularioProductoComponent`).  
+- [] Crear `features/movimientos/` con `MovimientosListComponent` y `FormularioMovimientoComponent` (base).  
+- [] Crear `services/producto.service.ts` y `services/movimiento.service.ts`.  
+- [] Verificar que los componentes importen correctamente de sus módulos y servicios.  
 
 ---
 
-## 5. RF‑5 – Reportes de stock y movimientos
+## 5. Historia de Usuario – RNF‑2: Rendimiento, UI/UX y formulario con buenas prácticas
 
-**Rol:** Administrador o Encargado de Compras  
-**Historia de Usuario:**  
-Como administrador, quiero generar reportes de stock y movimientos por fecha, categoría o proveedor para analizar el rendimiento del inventario y justificar decisiones de compra.
+**Como:** un Usuario final  
+**Quiero:** que la aplicación responda rápido y se vea limpia y coherente  
+**Para que:** la experiencia de usuario sea fluida y profesional, y el código siga buenas prácticas.
 
-**Criterios de aceptación (Kanban):**  
-- El usuario puede seleccionar un rango de fechas y filtrar por categoría o proveedor.  
-- El reporte muestra información agregada (cantidades ingresadas/vendidas, stock inicial/final, etc.).  
-- El reporte puede visualizarse en pantalla y exportarse en PDF o CSV.  
-- El tiempo de generación del reporte no supera 2 segundos para rangos típicos (RNF‑1).
+### Criterios de aceptación
 
-### Issue GitHub asociado: RF‑5 – Generar reportes de stock y movimientos
+- Las vistas principales (HOME, Dashboard, formulario de producto) se cargan en un tiempo razonable (sin bloqueos excesivos en la UI).  
+- El diseño utiliza Bootstrap de forma consistente (alineación, márgenes, colores, tamaño de texto).  
+- El formulario reactivo usa `[(ngModel)]` o `formControlName` sin hardcoding en el HTML.  
+- El HTML es semántico: uso de `<section>`, `<article>`, `<nav>`, etc., donde corresponde.  
+- No hay errores de consola JavaScript ni peticiones que se repitan innecesariamente.  
 
-```markdown
-**Título:** RF‑5 – Generar reportes de stock y movimientos por fecha, categoría o proveedor
+### Tareas para el tablero Kanban 
 
-**Descripción:**  
-Crear reportes de stock y movimientos filtrables por rango de fechas, categoría o proveedor, con exportación en PDF y/o CSV.
-
-**Subtareas (checkout list):**
-
-- [] DB / Django: Asegurar que `MovimientoStock` tenga índices en `fecha`, `categoria` y `proveedor` (si ya existe el modelo `Proveedor`).
-- [] API / DRF: Crear serializador `ReporteStockSerializer` o `ReporteMovimientosSerializer`.
-- [] API / DRF: Implementar `GET /api/reportes/stock/?start_date=...&end_date=...&categoria=...&proveedor=...` con agregaciones (SUM, GROUP BY).
-- [] Frontend / Angular: Crear componente `ReporteStockComponent` con formulario Bootstrap (rango de fechas, categoría, proveedor).
-- [] Frontend / Angular: Mostrar resultado en tabla Bootstrap y botón “Exportar PDF” / “Exportar CSV”.
-- [] Backend / Export: Implementar exportación PDF (usando `WeasyPrint` o similar) o CSV (usando `django‑rest‑framework‑csv` o `tablib`).
-- [] Pruebas: Verificar que el tiempo de generación del reporte no supere 2 segundos para rangos típicos (RNF‑1).
-```
+- [] Revisar y simplificar el flujo de datos en el `DashboardComponent` para evitar operaciones pesadas en el template.  
+- [] Aplicar estilos de Bootstrap a todas las vistas principales (HOME, Dashboard, FormularioProducto).  
+- [] Asegurar que el formulario reactivo utilice `formControlName` y `formGroup` en lugar de `ngModel` if possible.  
+- [] Revisar HTML y reemplazar divs genéricos por elementos semánticos donde aplique.  
+- [] Agregar `indicators de carga` (ej. spinner sencillo) en operaciones de API para mejorar percepción de rendimiento.  
+- [] Probar en al menos dos tamaños de pantalla (desktop y móvil) y ajustar el diseño con Bootstrap.  
