@@ -30,7 +30,7 @@
 |----|----------|-----------|--------------|-------------|
 | US-01 | Navegación SPA completa | **Must** | 5 | Frontend |
 | US-02 | Acceso usuario a Dashboard | **Must** | 3 | Frontend |
-| US-03 | Formulario reactivo productos | **Must** | 8 | Fullstack |
+| US-03 | Formularios reactivos  | **Must** | 8 | Fullstack |
 | **Total** | | | **16 pts** | |
 
 
