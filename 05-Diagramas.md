@@ -1,4 +1,8 @@
 ## Diagramas
+<img width="786" height="621" alt="DER_conceptual_farmastock" src="https://github.com/user-attachments/assets/9c8c23df-e882-40af-8aa8-7df24ee1b2a1" />
+
+***
+
 <img width="962" height="592" alt="DER_farmastock" src="https://github.com/user-attachments/assets/f1337442-298a-41d4-b6f3-9e9c3b117a7b" />
 
 ## Modelo Relacional
