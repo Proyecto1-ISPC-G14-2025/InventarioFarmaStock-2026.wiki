@@ -139,19 +139,19 @@
 
 **InventarioFarmaStock-2026**
 
-**Sprint 2:** 14/05/2026 - 28/05/2026 (14 días)
+**Sprint 2:** 27/05/2026 - 05/06/2026 (14 días)
 
 **Capacidad equipo:** 80 horas | **Velocity lograda:** 26/30 puntos (87%)
 
 **Sprint Goal:** *"Implementar integración completa Angular 21 + Django REST Framework mediante APIs REST, autenticación, formularios reactivos y CRUD funcional con persistencia en base de datos"*
 
-**Repositorio:** InventarioFarmaStock-2026
+**Repositorio:** [InventarioFarmaStock-2026](https://github.com/Proyecto1-ISPC-G14-2025/InventarioFarmaStock-2026)
 
 ---
 
 # 📋 1. SPRINT PLANNING
 
-**Fecha:** 14/05/2026 | **Duración:** 60 min | **Herramienta:** GitHub Projects
+**Fecha:** 28/05/2026 | **Duración:** 60 min | **Herramienta:** GitHub Projects
 
 ## Participantes
 
@@ -179,7 +179,7 @@
 
 # 📅 2. DAILY SCRUMS
 
-*(15/05 - 28/05 | 09:00 | 15 min diarios)*
+*(29/05 - 31/05 | 09:00 | 15 min diarios)*
 
 ## Formato Daily
 
@@ -191,7 +191,7 @@
 
 ---
 
-## Daily #1 (15/05)
+## Daily #1 (29/05)
 
 | Miembro | Ayer | Hoy | Impedimentos |
 |----------|------|------|--------------|
@@ -203,7 +203,7 @@
 
 ---
 
-## Daily #2 (18/05)
+## Daily #2 (30/05)
 
 ✅ DONE: Configuración Angular 21
 
@@ -215,7 +215,7 @@
 
 ---
 
-## Daily #3 (21/05)
+## Daily #3 (01/06)
 
 ✅ DONE: Endpoints REST Productos
 
@@ -227,7 +227,7 @@
 
 ---
 
-## Daily #4 (25/05)
+## Daily #4 (02/06)
 
 ✅ DONE: CRUD Productos completo
 
@@ -239,7 +239,7 @@
 
 ---
 
-## Daily #5 (28/05) - Estado Final
+## Daily #5 (03/06) - Estado Final
 
 ✅ US-04: 100% DONE (Consumo API funcional)
 
@@ -255,7 +255,7 @@
 
 # 🎬 3. SPRINT REVIEW
 
-**Fecha:** 28/05/2026 | **Hora:** 16:00 | **Duración:** 45 min
+**Fecha:** 04/06/2026 | **Hora:** 16:00 | **Duración:** 45 min
 
 ## ✅ Incremento entregado (Definition of Done)
 
@@ -291,7 +291,7 @@
 
 # 🔄 4. SPRINT RETROSPECTIVA
 
-**Fecha:** 28/05/2026 | **Hora:** 17:00 | **Duración:** 45 min | **Formato:** Barco
+**Fecha:** 04/06/2026 | **Hora:** 17:00 | **Duración:** 45 min | **Formato:** Barco
 
 ## ⚓️ ANCLA - ¿Qué fue genial? 🟢
 
@@ -331,10 +331,6 @@
 
 | # | Acción | Responsable | Fecha |
 |---|---------|-------------|--------|
-| 1 | Implementar pruebas unitarias Angular | Frontend | Sprint 3 |
-| 2 | Incorporar pruebas de API REST | Backend | Sprint 3 |
-| 3 | Mejorar sistema de permisos y seguridad | Fullstack | Sprint 3 |
-| 4 | Completar validaciones avanzadas | Equipo | Sprint 3 |
-| 5 | Preparar documentación final ABP y Póster | Equipo | Sprint 3 |
+| 1 | Preparar documentación final ABP y Póster | Equipo | Sprint 3 |
 
 ---
