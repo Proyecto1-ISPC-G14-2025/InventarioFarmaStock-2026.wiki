@@ -1,9 +1,15 @@
 ## Diagramas
-<img width="786" height="621" alt="DER_conceptual_farmastock" src="https://github.com/user-attachments/assets/9c8c23df-e882-40af-8aa8-7df24ee1b2a1" />
+### Diagrama conceptual
+<img width="786" height="621" alt="DiagramaConceptual" src="https://github.com/user-attachments/assets/495b86c5-581d-4f53-8521-0532d9253bbd" />
 
 ***
+### Diagrama de Clases
+<img width="704" height="691" alt="Diagrama De Clases (1)" src="https://github.com/user-attachments/assets/33baab3f-35fe-4d6c-bd80-667acf288e28" />
 
-<img width="962" height="592" alt="DER_farmastock" src="https://github.com/user-attachments/assets/f1337442-298a-41d4-b6f3-9e9c3b117a7b" />
+***
+### DER Relacional
+<img width="931" height="561" alt="DER_RELACIONAL" src="https://github.com/user-attachments/assets/e975c401-fef4-44f8-b7bb-63d85df543ef" />
+
 
 ## Modelo Relacional
 
