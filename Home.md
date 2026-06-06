@@ -9,6 +9,6 @@
 | [Ceremonias](./03-Ceremonias) | Registro de Ceremonias por Sprint |
 | [Documento](./04-DocumentoGuiaModelo) |Documento Guia Modelo |
 | [Diagramas](./05-Diagramas) | Diagramas Varios|
-| [Historias de usuarios](./06-US) | Historias de Usuarios|
+| [Historias de usuarios](./06-Historias de usuario) | Historias de Usuarios|
 | [Documento Tecnico](./07-DT) | Documento Tecnico|
 | [Documento ABP y Poster](./08-ABPPoster) |Documento abp y Poster|
