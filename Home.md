@@ -12,3 +12,6 @@
 | [Historias de usuarios](./06-Historiasdeusuario) | Historias de Usuarios|
 | [Documento Tecnico](./07-DT) | Documento Tecnico|
 | [Documento ABP y Poster](./08-ABPPoster) |Documento abp y Poster|
+| [Farmastock Release](./09-Release) |Farmastock Release|
+
+
