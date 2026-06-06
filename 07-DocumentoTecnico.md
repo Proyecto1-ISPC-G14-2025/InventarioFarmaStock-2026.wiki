@@ -1,4 +1,4 @@
 
-# Documento Tecnico Sprint 2
+# Documento Tecnico Sprint 2 PDF 
 
-https://docs.google.com/document/d/1XehgvytIFO8gTtdnsRdDRzYYK6vCzRP0ItvIciiPSIE/edit?tab=t.0
+https://drive.google.com/file/d/1WGLkeGCekIZwwbnOS940NBBj2d06VwJ6/view?usp=sharing
