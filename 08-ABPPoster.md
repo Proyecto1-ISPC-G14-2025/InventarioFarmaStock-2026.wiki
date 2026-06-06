@@ -1,7 +1,6 @@
 # Documento ABP
 
-https://docs.google.com/document/d/1n3QjnKqzh-MTdHbNvST8aYdS21pNlX6N/edit  (revisar)
-
+https://drive.google.com/file/d/1wYSNdoD7-1fZs6mG23t72gnT9RMVbRSj/view?usp=sharing
 
 # Poster ABP
 
